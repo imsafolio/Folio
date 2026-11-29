@@ -12,10 +12,9 @@ export const CONFIG = { ALLOWED_DOMAIN:'imsa.edu', CAP:3, EMAIL_LOGIN:false,
 //    grades: which grade levels take the class (10 = sophomores, 11 = juniors, 12 = seniors).
 //    A class with no grades list is counted for everyone.
 export const CLASSES = [
-  {id:'eng',name:'Literary Explorations III: World',teacher:'Dr. Hancock',email:'mhanc@imsa.edu',grades:[10]},
-  {id:'le1',name:'Literary Explorations I',teacher:'Mrs. Townsend',email:'ttownse@imsa.edu',grades:[10]},
+  {id:'hancle1',name:'Literary Explorations I (Hancock)',teacher:'Dr. Hancock',email:'mhanc@imsa.edu',grades:[10]},
+  {id:'townsle1',name:'Literary Explorations I (Townsend)',teacher:'Mrs. Townsend',email:'ttownse@imsa.edu',grades:[10]},
   {id:'bio',name:'Science Pilot',teacher:'Mrs. O\u2019Leary Driscoll',email:'soleary@imsa.edu',grades:[10]},
   {id:'math',name:'Math Pilot',teacher:'Folio',grades:[10]},
-  {id:'cs',name:'Elective Pilot',teacher:'Folio',grades:[10]},
-  {id:'lang',name:'Spanish III',teacher:'Profe Kaluza',grades:[10]}
+  {id:'cs',name:'Elective Pilot',teacher:'Folio',grades:[10]}
 ];

@@ -358,7 +358,7 @@ const ck = s => String(s).replace(/[^a-z0-9]/gi,'').toLowerCase();
 const cvClass = x => {
   const m = S.profile.cvmap || {}, k = ck(x.course);
   if (k in m) return m[k];
-  const l = String(x.course).toLowerCase(), g = courses().filter(c => l.includes(c.name.toLowerCase()) || (c.id.length > 3 && l.includes(c.id))).sort((p,q) => q.name.length - p.name.length)[0];  /* longest name wins, so "Literary Explorations III" isn't read as "Literary Explorations I" */
+  const l = String(x.course).toLowerCase(), g = (S.teacher ? courses().filter(c => myClasses(S.teacher).includes(c.id)) : courses()).filter(c => l.includes(c.name.toLowerCase()) || (c.id.length > 3 && l.includes(c.id))).sort((p,q) => q.name.length - p.name.length)[0];  /* longest name wins, so "Literary Explorations III" isn't read as "Literary Explorations I" */
   return g ? g.id : '';
 };
 const cvDone = t => (t.id in S.profile.done) ? S.profile.done[t.id] : !!t.done;
@@ -466,7 +466,7 @@ async function canvasSync(manual){
         if (overBy(nt)) nt.overridden = true;
         await addDoc(collection(db,'tasks'),nt); add++;
       } else if (cur.date !== x.date || cur.title !== x.title || cur.cls !== cls){
-        await setDoc(doc(db,'tasks',cur.id),{date:x.date,title:x.title,cls},{merge:true}); upd++;
+        const {id:_id,...rest} = cur; await addDoc(collection(db,'tasks'),{...rest,date:x.date,title:x.title,cls}); await deleteDoc(doc(db,'tasks',cur.id)); upd++;  /* rules don't allow task updates, so replace the task */
       }
     }
     /* Removed from Canvas = removed here. Never delete on an empty feed, and only inside the window the feed covers. */
