@@ -388,12 +388,14 @@ const syncBox = () => {
   if (!PROXY) return '';
   const f = S.profile.canvasFeed;
   return f
-    ? `<div class="banner" style="margin:0 0 16px"><b>Auto-sync is on.</b> New and changed Canvas assignments for your matched classes are added whenever you open Folio${S.profile.cvlast ? ' (last sync '+new Date(S.profile.cvlast).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+')' : ''}. <button class="link" id="cfnow">Sync now</button> · <button class="link" id="cfoff">Turn off</button></div>`
+    ? `<div class="banner" style="margin:0 0 16px"><b>Auto-sync is on.</b> Assignments you post in Canvas are added to Folio for your matched classes, so students see them without you entering them twice. It checks whenever you open Folio${S.profile.cvlast ? ' (last sync '+new Date(S.profile.cvlast).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+')' : ''}. <button class="link" id="cfnow">Sync now</button> · <button class="link" id="cfoff">Turn off</button></div>`
     : `<label class="f" for="cfeed" style="margin-top:0">Canvas calendar feed link (for auto-sync)</label><input type="text" id="cfeed" placeholder="https://…instructure.com/feeds/calendars/user_….ics"><button class="btn alt" id="cfsave">Save and sync</button><p class="meta" style="margin-top:8px">In Canvas, open Calendar, click “Calendar Feed” and copy the link. It stays private to your account.</p>`;
 };
 function canvasTeacher(){
   const c = S.canvas, mine = S.tcls; let body;
-  if (!c.items.length) body = canvasConnectForm();
+  if (!c.items.length) body = !PROXY ? canvasConnectForm()
+    : S.profile.canvasFeed ? `<p class="meta">Connected. Assignments from Canvas will show up here and on the calendar after the next sync.</p>`
+    : `<details><summary>Can’t use a link? Upload a calendar file instead</summary>${canvasConnectForm()}</details>`;
   else {
     const cvCourses = [...new Set(c.items.map(x => x.course))];
     const mapper = cvCourses.map(co => { const sel = cvClass({course:co});
